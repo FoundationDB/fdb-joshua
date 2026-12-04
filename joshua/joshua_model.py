@@ -18,6 +18,8 @@
 # limitations under the License.
 #
 
+# pyright: reportAttributeAccessIssue=false
+
 import datetime
 import hashlib
 import heapq
@@ -35,11 +37,18 @@ import zlib
 import boto3
 from collections import defaultdict
 from io import BytesIO
-from typing import Iterator, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Iterator, List, Optional, Tuple
 from urllib.parse import urlparse
 
 import fdb
 import fdb.tuple
+
+if TYPE_CHECKING:
+    # ParamSpec is Python 3.10+; it's only used in the quoted type hints on
+    # transactional(), so this keeps the module importable on Python 3.9.
+    from typing import Concatenate, ParamSpec
+
+    _P = ParamSpec("_P")
 
 
 logger = logging.getLogger(__name__)
@@ -162,7 +171,7 @@ def sanitize_for_k8s_label(value):
     return sanitized
 
 
-def transactional(func):
+def transactional(func: "Callable[Concatenate[Any, _P], Any]") -> "Callable[_P, Any]":
     f1 = fdb.transactional(func)
 
     def helper(*args, **kw):
@@ -1152,7 +1161,7 @@ def tail_results(ensemble_id, errors_only=False, compressed=True):
     begin_versionstamp = 0
     more = True
     while more:
-        block, watches, more = _read_and_watch_results(
+        block, watches, more = _read_and_watch_results(  # pyright: ignore[reportGeneralTypeIssues]
             db, result_dirs, ensemble_id, begin_versionstamp
         )
         if block:

@@ -1,3 +1,5 @@
+# pyright: reportAttributeAccessIssue=false
+
 import hashlib
 import io
 import os
@@ -20,6 +22,7 @@ import pytest
 from moto import mock_s3
 
 import fdb
+import fdb.tuple
 
 import joshua.joshua as joshua
 import joshua.joshua_agent as joshua_agent
