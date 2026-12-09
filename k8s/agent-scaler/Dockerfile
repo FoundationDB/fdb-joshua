@@ -66,9 +66,8 @@ RUN set -eux && \
 ENV FDB_NETWORK_OPTION_EXTERNAL_CLIENT_DIRECTORY=/usr/lib/fdb
 # Install multi-version libraries to allow FDB joshua to connect to clusters with a different version
 RUN mkdir -p /usr/lib/fdb && \
-    for version in "${FDB_VERSION}" "7.3.79" "7.4.7"; \
-    do \
-        curl -Ls https://github.com/apple/foundationdb/releases/download/${FDB_VERSION}/libfdb_c.x86_64.so -o "${FDB_NETWORK_OPTION_EXTERNAL_CLIENT_DIRECTORY}/libfdb_c_${version%.*}.so"; \
+    for version in "${FDB_VERSION}" "7.3.79" "7.4.8"; do \
+        curl -sfSL https://github.com/apple/foundationdb/releases/download/${version}/libfdb_c.x86_64.so -o "${FDB_NETWORK_OPTION_EXTERNAL_CLIENT_DIRECTORY}/libfdb_c_${version}.so"; \
     done
 
 # FDB python binding
