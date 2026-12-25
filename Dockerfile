@@ -60,7 +60,7 @@ ARG OLD_FDB_BINARY_DIR=/app/deploy/global_data/oldBinaries/
 ARG INCLUDE_7_4_3_UPGRADE=false
 # This image only works for x86_64 ...
 RUN if [ "${TARGETARCH}" = "amd64" ]; then \
-        old_versions="7.4.8 7.3.69 7.3.43 7.1.61 7.1.19 6.3.18"; \
+        old_versions="8.0.1 7.4.8 7.3.69 7.3.43 7.1.61 7.1.19 6.3.18"; \
         if [ "${INCLUDE_7_4_3_UPGRADE}" = "true" ]; then \
             old_versions="$old_versions 7.4.3"; \
         fi; \
