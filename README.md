@@ -127,10 +127,10 @@ Note restarting tests need old `fdbserver` binaries and TLS libraries, which
 should be saved in `Docker/old_binary` and `Docker/old_tls_library` directories,
 respectively.
 
-The amd64 worker includes FoundationDB 7.4.8 in `oldBinaries` by default.
+The amd64 worker includes FoundationDB 8.0.1 and 7.4.8 in `oldBinaries` by default.
 Include the versions you run in production so restart tests can use those binaries.
 If you run 7.4.3, pass `--build-arg INCLUDE_7_4_3_UPGRADE=true` to `docker build`
-to add it alongside 7.4.8.
+to include it as well.
 
 For production clusters that use the RocksDB storage engine, use 7.4.8 or later
 in the 7.4 series. The RocksDB disk format is incompatible when upgrading from
